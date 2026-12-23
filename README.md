@@ -55,7 +55,7 @@ TUI:
 | x | quita la asignación del teclado |
 | n | abre el catálogo XKB (filtrable, incluye variantes como `latam(dvorak)`) |
 | d | quita la distribución seleccionada (si no está asignada) |
-| g | ajustes del modo juego: activar, layout, bloqueo, restauración y procesos extra |
+| g | ajustes del modo juego: activar, layout, bloqueo, restauración y procesos manuales |
 | r | recarga config, teclados y estado del compositor |
 | q | salir |
 
@@ -91,7 +91,7 @@ Al asignar se guarda la config y se aplica ya en el compositor.
   layout = "latam"          # layout fijo mientras hay un juego (p. ej. "us")
   lock = true               # ignora cambios por teclado y reimpone el layout
   restore = true            # vuelve al layout anterior al cerrar el juego
-  process_names = []        # juegos nativos extra, p. ej. ["factorio"]
+  process_names = []        # procesos manuales (juegos o apps): ["sober", "factorio"]
   ```
 - `systemd/keylayoutd.service` — servicio de usuario (se instala en
   `~/.config/systemd/user/keylayoutd.service`, `WantedBy=default.target`).
@@ -155,8 +155,10 @@ El daemon revisa `/proc` cada 2 s y detecta un juego por cualquiera de estas ví
 - **Heroic / Lutris / Epic / GOG (umu)**: variables `GAMEID` + `STORE`/`PROTONPATH`
   (los juegos lanzados con umu/Proton), o procesos `wine`/`proton`/`umu-run`
   colgando de `heroic`, `lutris`, `EpicGamesLauncher`, `bottles`, `gog-galaxy`…
-- **Cualquier juego nativo**: añade su nombre de proceso en `process_names`
-  (coincide con `comm` o basename del ejecutable, sin distinguir mayúsculas).
+- **Procesos manuales (cualquiera)**: lista configurable `process_names`; sirve
+  para juegos nativos o cualquier app que el usuario quiera (coincide con `comm`
+  o basename del ejecutable, sin distinguir mayúsculas). Se edita desde la TUI
+  con `g` → «Procesos manuales», p. ej. `sober, factorio, obs`.
 
 Comportamiento:
 
@@ -167,7 +169,8 @@ Comportamiento:
 3. Cuando el juego desaparece espera 4 s de gracia (transiciones de procesos) y,
    si `restore = true`, vuelve al layout que había antes.
 4. En la TUI, `g` abre los ajustes del modo juego (incluye editar la lista de
-   procesos extra, p. ej. `sober, factorio`) y la barra superior muestra
+   procesos manuales: cualquier juego o app, p. ej. `sober, factorio, obs`) y la
+   barra superior muestra
    `juego: <layout>` (y `[activo: <juego>]` si hay uno corriendo).
 5. Registro en journal: `juego detectado: …`, `layout de juego aplicado: …`,
    `juego cerrado: …`, `layout restaurado: …`.

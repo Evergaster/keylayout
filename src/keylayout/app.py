@@ -190,13 +190,16 @@ class ProcessNamesScreen(ModalScreen[list[str] | None]):
 
     def compose(self) -> ComposeResult:
         with Container(id="proc-box"):
-            yield Static("PROCESOS DE JUEGO (NATIVOS / OTROS)", id="proc-title")
+            yield Static("PROCESOS MANUALES PARA EL MODO JUEGO", id="proc-title")
             yield Input(
                 value=", ".join(self.current),
-                placeholder="sober, factorio, …",
+                placeholder="cualquier proceso: sober, factorio, obs…",
                 id="proc-input",
             )
-            yield Static("Separa con comas. Enter: guardar   Esc: cancelar", id="proc-hint")
+            yield Static(
+                "Separa con comas (comm o binario, sirve para juegos o cualquier app). Enter: guardar   Esc: cancelar",
+                id="proc-hint",
+            )
 
     def on_mount(self) -> None:
         field = self.query_one("#proc-input", Input)
@@ -307,7 +310,7 @@ class GameScreen(ModalScreen[None]):
         )
         names = ", ".join(cfg.game_process_names) or "(ninguno)"
         option_list.add_option(
-            Option(f"Procesos de juego extra: {names}", id="edit_processes")
+            Option(f"Procesos manuales (cualquier juego/app): {names}", id="edit_processes")
         )
         option_list.highlighted = max(0, min(keep, 4))
 
