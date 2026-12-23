@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keylayout"
+version = "0.1.0"
+description = "Distribución de teclado por teclado físico: TUI + daemon (Umbriel, variantes XKB, modo juego)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Evergaster" }]
+requires-python = ">=3.11"
+keywords = ["keyboard", "keyboard-layout", "xkb", "wayland", "umbriel", "textual", "linux", "daemon"]
+dependencies = [
+    "textual>=8.0",
+    "tomli-w>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Evergaster/keylayout"
+Repository = "https://github.com/Evergaster/keylayout"
+Issues = "https://github.com/Evergaster/keylayout/issues"
+
+[project.scripts]
+keylayout = "keylayout.cli:main"
+keylayoutd = "keylayout.daemon:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/keylayout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

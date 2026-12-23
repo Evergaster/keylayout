@@ -1,0 +1,13 @@
+[Unit]
+Description=keylayoutd — distribución de teclado por teclado físico
+Documentation=file://%h/Proyectos/keylayout/README.md
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/keylayoutd
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

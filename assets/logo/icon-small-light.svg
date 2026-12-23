@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>keylayout — 16 px</title>
+  <desc>Tecla con una tilde recortada: una tecla, dos distribuciones.</desc>
+  <path fill="#111111" fill-rule="evenodd" d="M64 24H192A48 48 0 0 1 240 72V184A48 48 0 0 1 192 232H64A48 48 0 0 1 16 184V72A48 48 0 0 1 64 24ZM46 118C80 74 104 74 128 110C152 146 176 146 210 102A18 18 0 0 1 210 138C176 182 152 182 128 146C104 110 80 110 46 154A18 18 0 0 1 46 118Z"/>
+</svg>

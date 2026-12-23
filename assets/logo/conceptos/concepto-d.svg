@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Keylayout — doble leyenda A Ñ</title>
+  <rect x="20" y="28" width="216" height="200" rx="46" fill="#111111"/>
+  <g fill="#ffffff">
+    <path transform="translate(46 50) scale(0.68)" d="M32 0 L64 80 L49 80 L41 56 L23 56 L15 80 L0 80 Z M32 22 L38 42 L26 42 Z"/>
+    <path transform="translate(142 114) scale(0.62)" d="M0 0 H15 L42 48 V0 H56 V72 H41 L14 24 V72 H0 Z"/>
+    <path transform="translate(140 92) scale(0.62)" d="M0 6 C14 -10 24 -10 34 2 C44 14 54 14 64 -2 L64 10 C54 26 44 26 34 14 C24 2 14 2 0 18 Z"/>
+  </g>
+</svg>
