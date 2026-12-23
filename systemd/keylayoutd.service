@@ -1,6 +1,6 @@
 [Unit]
 Description=keylayoutd — distribución de teclado por teclado físico
-Documentation=file://%h/Proyectos/keylayout/README.md
+Documentation=https://github.com/Evergaster/keylayout
 After=graphical-session.target
 
 [Service]

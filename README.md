@@ -106,7 +106,45 @@ Al asignar se guarda la config y se aplica ya en el compositor.
 - Binario `umbriel` en PATH y sesión de Umbriel viva (el daemon tolera arrancar
   antes que el compositor: reintenta cada 2 s y se reconecta si cae).
 
-## Instalar / reconstruir
+## Instalación
+
+Binarios autocontenidos para **Linux x86_64** (no requieren Python ni el
+repositorio): [release v0.1.0](https://github.com/Evergaster/keylayout/releases/tag/v0.1.0).
+
+### Script remoto (recomendado)
+
+```fish
+curl -fsSL https://raw.githubusercontent.com/Evergaster/keylayout/main/install.sh | sh
+```
+
+Descarga el tarball de la release, verifica su SHA256, instala `keylayout` y
+`keylayoutd` en `~/.local/bin`, coloca `keylayoutd.service` en
+`~/.config/systemd/user/` y activa el daemon. Avisa si tu usuario no está en el
+grupo `input`. Variables opcionales: `KEYLAYOUT_VERSION=0.1.0`,
+`KEYLAYOUT_PREFIX=/ruta/bin`, `KEYLAYOUT_NO_SYSTEMD=1`.
+
+### Manual
+
+1. Descarga del [release](https://github.com/Evergaster/keylayout/releases/tag/v0.1.0)
+   `keylayout-0.1.0-linux-x86_64.tar.gz` y `SHA256SUMS`.
+2. Verifica y extrae:
+   ```fish
+   sha256sum -c SHA256SUMS
+   tar -xzf keylayout-0.1.0-linux-x86_64.tar.gz
+   ```
+3. Instala binarios y servicio:
+   ```fish
+   mkdir -p ~/.local/bin ~/.config/systemd/user
+   install -m 755 keylayout-0.1.0-linux-x86_64/keylayout ~/.local/bin/keylayout
+   install -m 755 keylayout-0.1.0-linux-x86_64/keylayoutd ~/.local/bin/keylayoutd
+   install -m 644 keylayout-0.1.0-linux-x86_64/systemd/keylayoutd.service ~/.config/systemd/user/keylayoutd.service
+   systemctl --user daemon-reload
+   systemctl --user enable --now keylayoutd
+   ```
+4. Si `id -nG` no muestra `input`: `sudo usermod -aG input $USER` y vuelve a
+   iniciar sesión.
+
+### Desde fuente (desarrollo)
 
 ```fish
 git clone https://github.com/Evergaster/keylayout.git
@@ -120,6 +158,17 @@ install -Dm644 systemd/keylayoutd.service ~/.config/systemd/user/keylayoutd.serv
 systemctl --user daemon-reload
 systemctl --user enable --now keylayoutd
 ```
+
+### Compilar el release
+
+```fish
+uv pip install --python .venv/bin/python pyinstaller
+scripts/build_release.sh            # versión de pyproject.toml
+gh release create v0.1.0 dist/release/keylayout-0.1.0-linux-x86_64.tar.gz dist/release/SHA256SUMS --title v0.1.0 --target main
+```
+
+Genera `dist/release/keylayout-<ver>-linux-x86_64.tar.gz` (binarios PyInstaller
+onefile + `systemd/` + README + LICENSE) y `SHA256SUMS`.
 
 ## Tests
 
