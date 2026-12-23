@@ -191,7 +191,7 @@ def test_tui_game_settings(tmp_path):
             await pilot.pause()
             assert isinstance(app.screen, GameScreen)
             game_list = app.screen.query_one("#game-list", OptionList)
-            assert game_list.option_count == 4
+            assert game_list.option_count == 5
             # activar modo juego
             game_list.highlighted = 0
             await pilot.press("enter")
@@ -211,6 +211,43 @@ def test_tui_game_settings(tmp_path):
             app.set_game_layout("latam(dvorak)")
             assert Config.load(path).game_layout == "latam(dvorak)"
             assert backend.ensured[-1] == Config.load(path).effective_layouts()
+
+    asyncio.run(scenario())
+
+
+def test_tui_game_process_names(tmp_path):
+    from keylayout.app import GameScreen, ProcessNamesScreen
+
+    path = tmp_path / "config.toml"
+    backend = FakeBackend(["latam"])
+    app = KeylayoutApp(config_file=path, backend=backend)
+
+    async def scenario():
+        async with app.run_test(size=(120, 32)) as pilot:
+            await pilot.pause()
+            await pilot.press("g")
+            await pilot.pause()
+            game_list = app.screen.query_one("#game-list", OptionList)
+            game_list.highlighted = 4
+            await pilot.press("enter")
+            await pilot.pause()
+            assert isinstance(app.screen, ProcessNamesScreen)
+            field = app.screen.query_one("#proc-input", Input)
+            field.value = "sober, factorio, Sober,  "
+            await pilot.press("enter")
+            await pilot.pause()
+            assert isinstance(app.screen, GameScreen)
+            assert Config.load(path).game_process_names == ["sober", "factorio"]
+            updated = app.screen.query_one("#game-list", OptionList)
+            assert "sober, factorio" in str(updated.get_option_at_index(4).prompt)
+            # editar de nuevo y cancelar no cambia nada
+            updated.highlighted = 4
+            await pilot.press("enter")
+            await pilot.pause()
+            assert isinstance(app.screen, ProcessNamesScreen)
+            await pilot.press("escape")
+            await pilot.pause()
+            assert Config.load(path).game_process_names == ["sober", "factorio"]
 
     asyncio.run(scenario())
 

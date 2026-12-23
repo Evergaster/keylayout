@@ -55,7 +55,7 @@ TUI:
 | x | quita la asignación del teclado |
 | n | abre el catálogo XKB (filtrable, incluye variantes como `latam(dvorak)`) |
 | d | quita la distribución seleccionada (si no está asignada) |
-| g | ajustes del modo juego: activar, layout, bloqueo y restauración |
+| g | ajustes del modo juego: activar, layout, bloqueo, restauración y procesos extra |
 | r | recarga config, teclados y estado del compositor |
 | q | salir |
 
@@ -166,7 +166,8 @@ Comportamiento:
    reimpone `[game].layout` cada segundo si se cambió con Alt+Shift u otra vía.
 3. Cuando el juego desaparece espera 4 s de gracia (transiciones de procesos) y,
    si `restore = true`, vuelve al layout que había antes.
-4. En la TUI, `g` abre los ajustes del modo juego y la barra superior muestra
+4. En la TUI, `g` abre los ajustes del modo juego (incluye editar la lista de
+   procesos extra, p. ej. `sober, factorio`) y la barra superior muestra
    `juego: <layout>` (y `[activo: <juego>]` si hay uno corriendo).
 5. Registro en journal: `juego detectado: …`, `layout de juego aplicado: …`,
    `juego cerrado: …`, `layout restaurado: …`.

@@ -145,6 +145,78 @@ class CatalogScreen(ModalScreen[str | None]):
         self.dismiss(None)
 
 
+class ProcessNamesScreen(ModalScreen[list[str] | None]):
+    """Edita los nombres de proceso extra que cuentan como juego."""
+
+    BINDINGS = [Binding("escape", "cancel", "Cancelar")]
+
+    CSS = """
+    ProcessNamesScreen {
+        align: center middle;
+        background: #000000 60%;
+    }
+    #proc-box {
+        width: 68;
+        max-width: 92%;
+        height: auto;
+        border: round #4a4a4a;
+        background: #141414;
+        padding: 1 2;
+    }
+    #proc-title {
+        height: 1;
+        color: #9a9a9a;
+        text-style: bold;
+        margin-bottom: 1;
+    }
+    #proc-input {
+        background: #1c1c1c;
+        border: round #3a3a3a;
+        color: #e0e0e0;
+    }
+    #proc-input:focus {
+        border: round #6a6a6a;
+    }
+    #proc-hint {
+        height: 1;
+        color: #6f6f6f;
+        margin-top: 1;
+    }
+    """
+
+    def __init__(self, current: list[str]) -> None:
+        super().__init__()
+        self.current = current
+
+    def compose(self) -> ComposeResult:
+        with Container(id="proc-box"):
+            yield Static("PROCESOS DE JUEGO (NATIVOS / OTROS)", id="proc-title")
+            yield Input(
+                value=", ".join(self.current),
+                placeholder="sober, factorio, …",
+                id="proc-input",
+            )
+            yield Static("Separa con comas. Enter: guardar   Esc: cancelar", id="proc-hint")
+
+    def on_mount(self) -> None:
+        field = self.query_one("#proc-input", Input)
+        field.focus()
+        field.cursor_position = len(field.value)
+
+    def on_input_submitted(self, event: Input.Submitted) -> None:
+        names: list[str] = []
+        seen: set[str] = set()
+        for part in event.value.split(","):
+            name = part.strip()
+            if name and name.casefold() not in seen:
+                seen.add(name.casefold())
+                names.append(name)
+        self.dismiss(names)
+
+    def action_cancel(self) -> None:
+        self.dismiss(None)
+
+
 class GameScreen(ModalScreen[None]):
     """Ajustes del modo juego (mantener layout mientras se detecta un juego)."""
 
@@ -233,7 +305,11 @@ class GameScreen(ModalScreen[None]):
                 id="toggle_restore",
             )
         )
-        option_list.highlighted = max(0, min(keep, 3))
+        names = ", ".join(cfg.game_process_names) or "(ninguno)"
+        option_list.add_option(
+            Option(f"Procesos de juego extra: {names}", id="edit_processes")
+        )
+        option_list.highlighted = max(0, min(keep, 4))
 
     def on_option_list_option_selected(self, event: OptionList.OptionSelected) -> None:
         if event.option_list.id != "game-list" or not event.option.id:
@@ -250,11 +326,21 @@ class GameScreen(ModalScreen[None]):
             self._refresh(3)
         elif action == "pick_layout":
             self.owner.push_screen(CatalogScreen(set()), self._on_layout_picked)
+        elif action == "edit_processes":
+            self.owner.push_screen(
+                ProcessNamesScreen(list(self.owner.config.game_process_names)),
+                self._on_process_names,
+            )
 
     def _on_layout_picked(self, spec: str | None) -> None:
         if spec:
             self.owner.set_game_layout(spec)
             self._refresh(1)
+
+    def _on_process_names(self, names: list[str] | None) -> None:
+        if names is not None:
+            self.owner.set_game_process_names(names)
+            self._refresh(4)
 
     def action_close(self) -> None:
         self.dismiss(None)
@@ -707,6 +793,20 @@ class KeylayoutApp(App[None]):
             self.config.enabled_layouts.append(spec)
         self.config.game_layout = spec
         self._game_changed(f"Layout de juego: {spec} — {xkb.description(spec)}.")
+
+    def set_game_process_names(self, names: list[str]) -> None:
+        self.config.game_process_names = list(names)
+        if not self._save_config():
+            return
+        try:
+            self.detected_game = detect_game(self.config.game_process_names)
+        except Exception:
+            self.detected_game = None
+        self._refresh_subtitle()
+        cleaned = self.config.game_process_names
+        self._set_status(
+            "Procesos de juego: " + (", ".join(cleaned) if cleaned else "(ninguno)")
+        )
 
     def _game_changed(self, message: str) -> None:
         if not self._save_config():
