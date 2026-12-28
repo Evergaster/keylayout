@@ -5,13 +5,13 @@
 #   curl -fsSL https://raw.githubusercontent.com/Evergaster/keylayout/main/install.sh | sh
 #
 # Variables opcionales:
-#   KEYLAYOUT_VERSION=0.1.0     versión a instalar (tag v<version> en GitHub)
+#   KEYLAYOUT_VERSION=0.2.0     versión a instalar (tag v<version> en GitHub)
 #   KEYLAYOUT_PREFIX=$HOME/.local/bin   dónde instalar los binarios
 #   KEYLAYOUT_NO_SYSTEMD=1      no tocar systemd (solo copia los binarios)
 set -eu
 
 REPO="Evergaster/keylayout"
-VERSION="${KEYLAYOUT_VERSION:-0.1.0}"
+VERSION="${KEYLAYOUT_VERSION:-0.2.0}"
 PREFIX="${KEYLAYOUT_PREFIX:-$HOME/.local/bin}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 UNIT_DIR="$CONFIG_HOME/systemd/user"

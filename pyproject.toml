@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "keylayout"
-version = "0.1.0"
+version = "0.2.0"
 description = "Distribución de teclado por teclado físico: TUI + daemon (Umbriel, labwc, variantes XKB, modo juego)"
 readme = "README.md"
 license = { file = "LICENSE" }

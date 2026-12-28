@@ -50,7 +50,7 @@ Funciona en Linux con Wayland y los compositores **Umbriel 1.1.x** y **labwc**
 ### Script remoto (recomendado)
 
 No necesita Python ni el repositorio: descarga los binarios del
-[release v0.1.0](https://github.com/Evergaster/keylayout/releases/tag/v0.1.0).
+[release v0.2.0](https://github.com/Evergaster/keylayout/releases/tag/v0.2.0).
 
 ```fish
 curl -fsSL https://raw.githubusercontent.com/Evergaster/keylayout/main/install.sh | sh
@@ -60,24 +60,24 @@ El instalador verifica el SHA256, instala `keylayout` y `keylayoutd` en
 `~/.local/bin`, coloca el servicio de usuario en `~/.config/systemd/user/` y
 activa `keylayoutd`. Si algo falta (grupo `input`, PATH) te lo avisa.
 
-Variables opcionales: `KEYLAYOUT_VERSION=0.1.0`, `KEYLAYOUT_PREFIX=/ruta/bin`,
+Variables opcionales: `KEYLAYOUT_VERSION=0.2.0`, `KEYLAYOUT_PREFIX=/ruta/bin`,
 `KEYLAYOUT_NO_SYSTEMD=1`.
 
 ### Manual
 
-1. Descarga del [release v0.1.0](https://github.com/Evergaster/keylayout/releases/tag/v0.1.0)
-   `keylayout-0.1.0-linux-x86_64.tar.gz` y `SHA256SUMS`.
+1. Descarga del [release v0.2.0](https://github.com/Evergaster/keylayout/releases/tag/v0.2.0)
+   `keylayout-0.2.0-linux-x86_64.tar.gz` y `SHA256SUMS`.
 2. Verifica y extrae:
    ```fish
    sha256sum -c SHA256SUMS
-   tar -xzf keylayout-0.1.0-linux-x86_64.tar.gz
+   tar -xzf keylayout-0.2.0-linux-x86_64.tar.gz
    ```
 3. Instala binarios y servicio:
    ```fish
    mkdir -p ~/.local/bin ~/.config/systemd/user
-   install -m 755 keylayout-0.1.0-linux-x86_64/keylayout ~/.local/bin/keylayout
-   install -m 755 keylayout-0.1.0-linux-x86_64/keylayoutd ~/.local/bin/keylayoutd
-   install -m 644 keylayout-0.1.0-linux-x86_64/systemd/keylayoutd.service ~/.config/systemd/user/keylayoutd.service
+   install -m 755 keylayout-0.2.0-linux-x86_64/keylayout ~/.local/bin/keylayout
+   install -m 755 keylayout-0.2.0-linux-x86_64/keylayoutd ~/.local/bin/keylayoutd
+   install -m 644 keylayout-0.2.0-linux-x86_64/systemd/keylayoutd.service ~/.config/systemd/user/keylayoutd.service
    systemctl --user daemon-reload
    systemctl --user enable --now keylayoutd
    ```

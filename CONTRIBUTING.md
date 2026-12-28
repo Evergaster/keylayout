@@ -96,7 +96,7 @@ para X11, `setxkbmap`; para Hyprland, `hyprctl switchxkblayout`.
 ```fish
 uv pip install --python .venv/bin/python pyinstaller
 scripts/build_release.sh            # versión de pyproject.toml
-gh release create v0.1.0 dist/release/keylayout-0.1.0-linux-x86_64.tar.gz dist/release/SHA256SUMS --title v0.1.0 --target main
+gh release create v0.2.0 dist/release/keylayout-0.2.0-linux-x86_64.tar.gz dist/release/SHA256SUMS --title v0.2.0 --target main
 ```
 
 Genera `dist/release/keylayout-<ver>-linux-x86_64.tar.gz` (binarios PyInstaller
