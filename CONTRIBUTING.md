@@ -103,7 +103,9 @@ Genera `dist/release/keylayout-<ver>-linux-x86_64.tar.gz` (binarios PyInstaller
 onefile de `keylayout` con `--collect-all textual` y `keylayoutd`, más
 `systemd/`, README y LICENSE) y `SHA256SUMS`. El instalador remoto
 (`install.sh`) descarga ese tarball, verifica el SHA256 e instala binarios y
-servicio.
+servicio. Al subir un release nuevo, sube también el bump de versión a `main`:
+`install.sh` se sirve desde `main` y `raw.githubusercontent.com` cachea unos
+minutos (comprueba con `curl -fsSL .../main/install.sh | grep VERSION=`).
 
 ## Capturas y logo
 
