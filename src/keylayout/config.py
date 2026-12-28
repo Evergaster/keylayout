@@ -131,7 +131,7 @@ class Config:
             "# compositor: \"latam\", \"latam(dvorak)\", \"us(colemak)\", ...\n"
             "# [keyboards]: nombre exacto del teclado -> spec XKB asignada.\n"
             "# [game]: modo juego (mantiene un layout fijo mientras se detecta un juego).\n\n"
-            "# [backend].active: \"auto\" o \"umbriel\"\n\n"
+            "# [backend].active: \"auto\", \"umbriel\" o \"labwc\"\n\n"
         ) + tomli_w.dumps(self.to_dict())
         # Escritura atómica para que el daemon nunca lea un archivo a medias.
         fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".config-", suffix=".toml")

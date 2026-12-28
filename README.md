@@ -13,8 +13,8 @@ Dvorak y el teclado externo en latinoamericano, `keylayout` cambia la
 distribución sola según cuál estés escribiendo. También mantiene un layout fijo
 mientras juegas y lo restaura al salir.
 
-Funciona en Linux con Wayland y el compositor **Umbriel 1.1.x** (por ahora; la
-arquitectura está lista para otros entornos).
+Funciona en Linux con Wayland y los compositores **Umbriel 1.1.x** y **labwc**
+(por ahora; la arquitectura está lista para otros entornos).
 
 ## Capturas
 
@@ -32,13 +32,15 @@ arquitectura está lista para otros entornos).
 - **Modo juego**: detecta juegos de Steam, Heroic/umu, Lutris, Epic, GOG y
   cualquier proceso que añadas a mano (`sober`, `factorio`, `obs`…), mantiene un
   layout fijo y lo restaura al cerrar.
-- No toca los archivos de configuración de Umbriel: usa ajustes de runtime que
-  quita al detenerse.
+- No toca los archivos de configuración del compositor: en Umbriel usa ajustes
+  de runtime y en labwc un override aparte (`environment.d/90-keylayout.env`),
+  que quita al detenerse.
 
 ## Requisitos
 
 - Linux **x86_64** con glibc.
-- Sesión Wayland con **Umbriel 1.1.x** y el comando `umbriel` disponible.
+- Sesión Wayland con **Umbriel 1.1.x** (comando `umbriel` disponible) o
+  **labwc** (probado en 0.20.x; necesita el proceso `labwc` de la sesión).
 - Tu usuario en el grupo `input` para leer los teclados
   (comprueba con `id -nG`; si no aparece: `sudo usermod -aG input $USER` y vuelve
   a iniciar sesión).
@@ -123,7 +125,7 @@ Todo se edita desde la TUI. El archivo es `~/.config/keylayout/config.toml`:
 
 ```toml
 [backend]
-active = "auto"            # auto | umbriel
+active = "auto"            # auto | umbriel | labwc
 
 [daemon]
 ignore_modifiers = true    # Alt+Shift manual no dispara cambio de teclado
@@ -182,6 +184,14 @@ En el journal verás `juego detectado: …`, `layout de juego aplicado: …`,
   bien.
 - **Umbriel ignora el layout**: debe tener `input.keyboard.track_layout = "global"`
   (es el valor por defecto).
+- **En labwc todos los teclados comparten la distribución**: labwc/wlroots usan
+  un solo keymap (grupo de teclados), así que keylayout solo cambia la
+  distribución global según el teclado que escribe; no hay una por teclado a la
+  vez. El cambio se aplica releyendo `~/.config/labwc/environment.d/90-keylayout.env`
+  y mandando SIGHUP (`labwc --reconfigure`), o sea que labwc recarga su config
+  (rc.xml, tema) en cada cambio de teclado. La distribución activa se deduce del
+  archivo: si cambias de layout con un atajo de labwc (`XKB_DEFAULT_OPTIONS=grp:…`)
+  keylayout no se entera hasta la siguiente tecla.
 - **Dos teclados con el mismo nombre exacto** comparten asignación.
 
 ## Desinstalar

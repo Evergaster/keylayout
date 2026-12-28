@@ -11,7 +11,7 @@ from . import __version__
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="keylayout",
-        description="Distribución de teclado por teclado físico (TUI para Umbriel).",
+        description="Distribución de teclado por teclado físico (TUI para Umbriel y labwc).",
     )
     parser.add_argument("--config", type=Path, help="ruta alternativa de config.toml")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

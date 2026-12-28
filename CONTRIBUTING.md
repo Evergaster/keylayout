@@ -27,6 +27,8 @@ systemctl --user enable --now keylayoutd
   repeat, modificadores, errores, dry-run) y modo juego (lock/restore/disabled).
 - `test_umbriel.py`: backend de Umbriel contra un CLI falso (layouts+variantes,
   ciclado con wrap, verificación de índice, release).
+- `test_labwc.py`: backend de labwc con un `environment` temporal (override en
+  `environment.d/`, SIGHUP simulado, release, detección por escritorio o proceso).
 - `test_app.py`: TUI real con `App.run_test()`/`Pilot` (asignar, catálogo,
   modo juego, procesos manuales, sin compositor).
 - `test_games.py`: detección de juegos con `/proc` sintético (Steam cgroup/env,
@@ -47,6 +49,7 @@ src/keylayout/
   backends/
     base.py     interfaz Backend
     umbriel.py  backend de Umbriel 1.1.x
+    labwc.py    backend de labwc (environment + SIGHUP)
 ```
 
 - **Backend Umbriel**: Umbriel 1.1.0 no tiene IPC para fijar un índice de
@@ -56,6 +59,17 @@ src/keylayout/
   archivos del usuario**) y cicla con `umbriel msg keyboard-layout-next` hasta
   el índice objetivo, verificando `keyboard-layouts --json`. Al parar hace
   `config unset`.
+- **Backend labwc**: labwc no tiene IPC para consultar ni fijar la distribución.
+  La lee de `XKB_DEFAULT_LAYOUT` / `XKB_DEFAULT_VARIANT` en
+  `~/.config/labwc/environment` (y `environment.d/*.env`, que se aplican después)
+  y la re-aplica al recibir SIGHUP (`session_environment_init()` →
+  `seat_reconfigure()` → `set_layout()` en cada teclado físico → keymap del grupo).
+  Por eso keylayout escribe `environment.d/90-keylayout.env` (sin tocar el
+  archivo del usuario) y manda SIGHUP al pid de labwc (`LABWC_PID` o, bajo
+  systemd, el proceso `labwc` con el mismo `XDG_RUNTIME_DIR`). Todos los
+  teclados comparten un keymap, así que `state()` devuelve una sola distribución
+  (la del archivo) y `ensure_layouts()` solo valida y cambia a la primera si la
+  actual no está en la lista. `release()` borra el override y recarga.
 - **Modo juego**: `detect_game()` en `games.py` revisa `/proc` cada 2 s:
   - scope `app-steam-app<id>-<pid>.scope` de `steam-launch-wrapper` o
     `SteamAppId`/`SteamGameId`;
@@ -101,9 +115,11 @@ servicio.
 
 ## Limitaciones técnicas
 
-- Solo backend Umbriel 1.1.x por ahora.
+- Backends: Umbriel 1.1.x y labwc (0.20.x). En labwc la distribución es global
+  (todos los teclados comparten keymap) y cada cambio recarga la config del
+  compositor por SIGHUP.
 - Teclados con el mismo nombre exacto comparten asignación.
-- `input.keyboard.track_layout` debe ser `global`.
+- `input.keyboard.track_layout` debe ser `global` (solo Umbriel).
 - Solo layouts base y variantes de XKB (sin opciones/modelo por teclado).
 - La detección de launchers distintos de Steam es heurística; `process_names`
   es el escape.

@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "keylayout"
 version = "0.1.0"
-description = "Distribución de teclado por teclado físico: TUI + daemon (Umbriel, variantes XKB, modo juego)"
+description = "Distribución de teclado por teclado físico: TUI + daemon (Umbriel, labwc, variantes XKB, modo juego)"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Evergaster" }]
 requires-python = ">=3.11"
-keywords = ["keyboard", "keyboard-layout", "xkb", "wayland", "umbriel", "textual", "linux", "daemon"]
+keywords = ["keyboard", "keyboard-layout", "xkb", "wayland", "umbriel", "labwc", "textual", "linux", "daemon"]
 dependencies = [
     "textual>=8.0",
     "tomli-w>=1.0",

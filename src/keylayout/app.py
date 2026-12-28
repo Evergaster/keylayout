@@ -633,7 +633,7 @@ class KeylayoutApp(App[None]):
         self._refresh_subtitle()
         self.query_one("#keyboards", OptionList).focus()
         if not self.backend_ok:
-            detail = getattr(self, "_last_error", "Umbriel no está disponible")
+            detail = getattr(self, "_last_error", "el compositor no está disponible")
             self._set_status(f"Sin compositor: {detail}. Se puede configurar y guardar igual.", error=True)
         elif not self.layouts:
             self._set_status("Sin distribuciones cargadas: pulsa n para añadir una del catálogo XKB.")
